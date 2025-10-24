@@ -11,6 +11,7 @@ import {
   verifyLineContent,
   normalizeContent
 } from './utils.js';
+import { createFile } from './create_file.js';
 
 const version = "1.0.0";
 
@@ -607,6 +608,24 @@ server.addTool({
     } catch (error: any) {
       if (error instanceof UserError) throw error;
       throw new UserError(`Error searching directory "${absolutePath}": ${error.message}`);
+    }
+  }
+});
+
+// Tool 10: create_file
+server.addTool({
+  name: 'create_file',
+  description: 'Create a new file with the specified content. Fails if the file already exists.',
+  parameters: z.object({
+    file_path: z.string().describe('Relative path (from project root) where the file should be created'),
+    contents: z.string().describe('Text content to write into the new file')
+  }),
+  execute: async ({ file_path, contents }) => {
+    try {
+      return createFile(file_path, contents);
+    } catch (error: any) {
+      if (error instanceof UserError) throw error;
+      throw new UserError(`Error creating file: ${error.message}`);
     }
   }
 });

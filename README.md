@@ -1,6 +1,6 @@
 # MCP File Editor Server
 
-A comprehensive Model Context Protocol (MCP) server that provides advanced file operations for reading, writing, searching, and editing files. This server offers 9 powerful tools for file manipulation with robust error handling and comprehensive test coverage.
+A comprehensive Model Context Protocol (MCP) server that provides advanced file operations for reading, writing, searching, and editing files. This server offers 10 powerful tools for file manipulation with robust error handling and comprehensive test coverage.
 
 ## Features
 
@@ -52,6 +52,11 @@ A comprehensive Model Context Protocol (MCP) server that provides advanced file 
    - Directory-wide regex search
    - Include/exclude pattern filtering
    - Recursive subdirectory searching
+
+10. **`create_file`** - Create new files with automatic directory creation
+   - Safe file creation with overwrite protection
+   - Automatic directory structure creation
+   - Comprehensive error handling for file system operations
 
 ### Key Features
 
@@ -153,6 +158,15 @@ const multiEditResult = await client.callTool({
     ]
   }
 });
+
+// Create a new file
+const createResult = await client.callTool({
+  name: 'create_file',
+  arguments: {
+    file_path: '/absolute/path/to/new-file.txt',
+    contents: 'This is the content of the new file.\nIt can span multiple lines.'
+  }
+});
 ```
 
 ## Testing
@@ -165,8 +179,8 @@ npm test
 
 The test suite includes:
 
-- **73 total tests** across 4 test files
-- Unit tests for all 8 tools
+- **80 total tests** across 5 test files
+- Unit tests for all 10 tools
 - Error handling validation
 - Edge case coverage
 - Integration testing with MCP client
@@ -177,6 +191,7 @@ The test suite includes:
 - `editing-tools.test.ts` - 26 tests for file modification tools (including multireplace_lines_in_file)
 - `search-tools.test.ts` - 22 tests for search and directory operations
 - `utils.test.ts` - 16 tests for utility functions
+- `create_file.test.ts` - 7 tests for file creation operations
 
 ## API Reference
 
@@ -250,6 +265,11 @@ The test suite includes:
 - `include` (string, optional): File pattern to include
 - `exclude` (string, optional): File/directory pattern to exclude
 
+#### create_file
+
+- `file_path` (string, required): Absolute path to the file to be created
+- `contents` (string, required): Content to write into the new file
+
 ## Error Handling
 
 The server provides detailed error messages for common issues:
@@ -270,6 +290,10 @@ The server provides detailed error messages for common issues:
 ## License
 
 This project is licensed under the MIT License. See LICENSE file for details.
+
+## Version History
+
+- **v1.1.0** – Added `create_file` tool for creating files with automatic directory creation and safe‑overwrite protection.
 
 ## Architecture
 
