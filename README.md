@@ -2,6 +2,10 @@
 
 A comprehensive Model Context Protocol (MCP) server that provides advanced file operations for reading, writing, searching, and editing files. This server offers 10 powerful tools for file manipulation with robust error handling and comprehensive test coverage.
 
+<a href="https://glama.ai/mcp/servers/@pwilkin/mcp-file-edit">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/@pwilkin/mcp-file-edit/badge" alt="File Editor Server MCP server" />
+</a>
+
 ## Features
 
 ### Core Tools
